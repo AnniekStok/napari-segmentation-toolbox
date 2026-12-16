@@ -26,7 +26,9 @@ class SmoothingWidget(BaseToolWidget):
     """Widget that 'smooths' labels by applying a median filter"""
 
     def __init__(
-        self, viewer: "napari.viewer.Viewer", layer_type=(napari.layers.Labels)
+        self,
+        viewer: "napari.viewer.Viewer",
+        layer_type=(napari.layers.Labels, napari.layers.Image),
     ) -> None:
         super().__init__(viewer, layer_type)
 
@@ -65,8 +67,15 @@ class SmoothingWidget(BaseToolWidget):
             size=self.median_radius_field.value(),
         )
         if smoothed is not None:
-            self.layer = self.viewer.add_labels(
-                smoothed,
-                name=self.layer.name + "_medianfilter",
-                scale=self.layer.scale,
-            )
+            if isinstance(self.layer, napari.layers.Labels):
+                self.layer = self.viewer.add_labels(
+                    smoothed,
+                    name=self.layer.name + "_medianfilter",
+                    scale=self.layer.scale,
+                )
+            elif isinstance(self.layer, napari.layers.Image):
+                self.layer = self.viewer.add_image(
+                    smoothed,
+                    name=self.layer.name + "_medianfilter",
+                    scale=self.layer.scale,
+                )
