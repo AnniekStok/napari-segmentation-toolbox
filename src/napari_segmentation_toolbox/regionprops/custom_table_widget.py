@@ -327,7 +327,7 @@ class ColoredTableWidget(QWidget):
         step[-2] = spatial_coords[-2]
         step[-1] = spatial_coords[-1]
 
-        self._viewer.dims.current_step = step
+        self._viewer.dims.point = step
 
         if right:
             if not ctrl:
